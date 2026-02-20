@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Bookmark Organizer Pro</title>
+    <link rel="stylesheet" href="sleek.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar">
+        <div class="brand">
+          <h1>Smart Bookmark Organizer Pro</h1>
+          <button id="toggleSidebarBtn" class="icon-btn" title="Colapsar">☰</button>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Categorias</h3>
+          <div id="categoryList" class="category-list"></div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="board-toolbar">
+          <div class="board-actions">
+            <button id="createCategoryBtn" class="btn" type="button">Nueva categoria</button>
+            <button id="renameCategoryBtn" class="btn" type="button">Editar categoria</button>
+            <button id="deleteCategoryBtn" class="btn btn-danger" type="button">Borrar categoria</button>
+            <button id="themeToggleDash" class="icon-btn" title="Cambiar tema" type="button">🌓</button>
+          </div>
+          <span id="selectedCategoryLabel" class="muted">Selecciona una categoria</span>
+        </header>
+
+        <section id="feedback" class="feedback" aria-live="polite">
+          <span id="feedbackText"></span>
+          <button id="feedbackAction" class="btn feedback-action" type="button" hidden></button>
+        </section>
+
+        <section id="uncategorizedContainer" class="uncategorized-container"></section>
+
+        <div id="boardsScrollHintLeft" class="boards-scroll-hint left" hidden aria-hidden="true">◀</div>
+        <div id="boardsScrollHintRight" class="boards-scroll-hint right" hidden aria-hidden="true">▶</div>
+        <section id="groupsContainer" class="groups-container boards-container"></section>
+      </main>
+    </div>
+
+    <div id="appModal" class="modal" hidden>
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <p id="modalMessage" class="modal-message"></p>
+        <input id="modalInput" class="input modal-input" type="text" hidden />
+        <div class="modal-actions">
+          <button id="modalCancelBtn" class="btn" type="button">Cancelar</button>
+          <button id="modalConfirmBtn" class="btn btn-primary" type="button">Aceptar</button>
+        </div>
+      </div>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="bookmark-card" draggable="true">
+        <label class="card-select" hidden>
+          <input class="card-select-input" type="checkbox" />
+          <span>Seleccionar</span>
+        </label>
+        <button class="card-main" type="button">
+          <img class="favicon" alt="" />
+          <div class="card-meta">
+            <h4 class="card-title"></h4>
+            <p class="card-domain"></p>
+            <p class="card-url"></p>
+          </div>
+        </button>
+        <div class="tag-list"></div>
+        <div class="card-actions">
+          <select class="action-move" title="Mover a categoria" aria-label="Mover a categoria"></select>
+          <button class="action pin" title="Pinned" aria-label="Pinned" data-tooltip="Pinned">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.1 8.3 22 9.3 17 14.2 18.2 21 12 17.7 5.8 21 7 14.2 2 9.3 8.9 8.3 12 2" />
+              </svg>
+            </span>
+          </button>
+          <button class="action edit" title="Editar" aria-label="Editar" data-tooltip="Editar">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9" />
+                <path d="m16.5 3.5 4 4L7 21l-4 1 1-4Z" />
+              </svg>
+            </span>
+          </button>
+          <button class="action delete" title="Eliminar" aria-label="Eliminar" data-tooltip="Eliminar">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="M19 6l-1 14H6L5 6" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

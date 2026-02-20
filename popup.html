@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Bookmark Organizer Pro</title>
+    <link rel="stylesheet" href="sleek.css" />
+  </head>
+  <body class="popup-body">
+    <main class="popup">
+      <header class="popup-header">
+        <h1>Smart Bookmark Organizer Pro</h1>
+        <button id="themeTogglePopup" class="icon-btn" title="Cambiar tema">🌓</button>
+      </header>
+
+      <section class="popup-section">
+        <label class="label" for="popupSearch">Búsqueda rápida</label>
+        <input id="popupSearch" class="input" type="search" placeholder="Buscar por título, URL o dominio" />
+      </section>
+
+      <section class="popup-section">
+        <div class="section-row">
+          <h2>Últimos bookmarks</h2>
+          <span id="popupCount" class="muted"></span>
+        </div>
+        <ul id="recentList" class="popup-list"></ul>
+      </section>
+
+      <footer class="popup-footer">
+        <button id="openDashboardBtn" class="btn btn-primary" type="button">Abrir dashboard completo</button>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

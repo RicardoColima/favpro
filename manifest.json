@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Bookmark Organizer Pro",
+  "version": "1.0.0",
+  "description": "Organiza, busca y limpia bookmarks con un dashboard moderno.",
+  "permissions": ["bookmarks", "storage", "tabs"],
+  "action": {
+    "default_title": "Smart Bookmark Organizer Pro",
+    "default_popup": "popup.html"
+  }
+}
